@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jide Olatunbode</title>
+<meta name="description" content="Jide Olatunbode. Technology leader and lifelong learner. Drag the sun and tap the letters.">
+<meta property="og:title" content="Jide Olatunbode">
+<meta property="og:description" content="Technology leader and lifelong learner. Drag the sun and tap the letters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jideolatunbode.com/">
+<meta name="theme-color" content="#15104a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232c1a63'/%3E%3Ccircle cx='32' cy='34' r='14' fill='%23ffc267'/%3E%3Crect y='40' width='64' height='24' fill='%234a1f33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.gh-name{font-size:11.5vw}
+.gh-name button{all:unset;display:inline-block;position:relative;cursor:pointer}
+.gh-name button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.gh-name button::after{content:attr(data-c);position:absolute;left:0;top:0;color:transparent;pointer-events:none;opacity:var(--night,0);background-image:radial-gradient(circle,#ffd88a 0 .016em,transparent .024em);background-size:.085em .105em;-webkit-background-clip:text;background-clip:text;-webkit-mask-image:radial-gradient(circle at 30% 40%,#000 0 34%,transparent 35%),radial-gradient(circle at 78% 76%,#000 0 24%,transparent 25%);mask-image:radial-gradient(circle at 30% 40%,#000 0 34%,transparent 35%),radial-gradient(circle at 78% 76%,#000 0 24%,transparent 25%);-webkit-mask-size:.47em .39em;mask-size:.47em .39em}
+.gh-shadow{-webkit-mask-image:linear-gradient(to top,#000 12%,transparent 92%);mask-image:linear-gradient(to top,#000 12%,transparent 92%)}
+.gh-shadow i{display:inline-block;font-style:normal}
+.gh-snd:focus-visible{outline:3px solid #ffd88a;outline-offset:3px}
+.gh-sub{bottom:calc(38% + 12.7vw)}
+.gh-sub>span{grid-area:1/1;opacity:0;transition:opacity .25s}
+.gh-sub[data-p="day"] .gh-d,.gh-sub[data-p="dusk"] .gh-k,.gh-sub[data-p="night"] .gh-n{opacity:1;transition:opacity .4s .25s}
+@media (max-width:640px){.gh-name{font-size:19vw}.gh-name>span{display:block}.gh-sub{bottom:calc(38% + 45.5vw);font-size:clamp(14px,3.8vw,17px) !important}}
+</style>
+<style>
+html,body{height:100%;overflow:hidden;background:#060618}
+[data-gh="root"]{height:100dvh !important;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+</style>
+</head>
+<body>
+<div data-gh="root" style="position: relative; width: 100%; height: 100vh; min-height: 480px; overflow: hidden; touch-action: none; background: linear-gradient(#060618 0%, #15104a 40%, #4a2f86 62%); font-family: Anton, Impact, sans-serif">
+<div aria-hidden="true" style="position: absolute; inset: 0; opacity: var(--dusk, 0); background: linear-gradient(#2c1a63 0%, #8f2f6e 34%, #f0623c 54%, #ffc267 62%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; opacity: var(--day, 0); background: linear-gradient(#1f6fd0 0%, #7fbdf0 45%, #fbe9b5 62%)"></div>
+<div aria-hidden="true" style="position: absolute; left: calc(var(--sx, 0.5) * 100%); top: calc(var(--sy, 1.2) * 100%); width: 13vmin; height: 13vmin; margin: -6.5vmin 0 0 -6.5vmin; border-radius: 50%; background: #fff6d6; box-shadow: 0 0 6vmin 2vmin rgba(255, 214, 130, 0.75), 0 0 22vmin 10vmin rgba(255, 150, 70, 0.35)"></div>
+<canvas data-gh="sky" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 62%; bottom: 0; background: linear-gradient(#2d2b68, #0e0b24 75%)">
+<div style="position: absolute; inset: 0; opacity: var(--dusk, 0); background: linear-gradient(#f6a85a, #b4533f 45%, #4a1f33)"></div>
+<div style="position: absolute; inset: 0; opacity: var(--day, 0); background: linear-gradient(#f3e3ae, #d9b877 50%, #a8854d)"></div>
+</div>
+<div class="gh-name gh-shadow" data-gh="shadow" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 38%; text-align: center; line-height: 1; letter-spacing: 0.01em; color: #1a0b1e; opacity: var(--shade, 0); pointer-events: none; transform-origin: 50% calc(100% - 0.08em); transform: translateY(0.07em) skewX(var(--skew, 0deg)) scaleY(var(--len, -1))"><span><i>J</i><i>I</i><i>D</i><i>E</i></span> <span><i>O</i><i>L</i><i>A</i><i>T</i><i>U</i><i>N</i><i>B</i><i>O</i><i>D</i><i>E</i></span></div>
+<h1 class="gh-name" aria-label="Jide Olatunbode" style="position: absolute; left: 0; right: 0; bottom: 38%; margin: 0; text-align: center; line-height: 1; letter-spacing: 0.01em; font-weight: 400; color: var(--ink, #150a1e); transform: translateY(0.07em)"><span><button data-i="0" data-c="J">J</button><button data-i="1" data-c="I">I</button><button data-i="2" data-c="D">D</button><button data-i="3" data-c="E">E</button></span> <span><button data-i="4" data-c="O">O</button><button data-i="5" data-c="L">L</button><button data-i="6" data-c="A">A</button><button data-i="7" data-c="T">T</button><button data-i="8" data-c="U">U</button><button data-i="9" data-c="N">N</button><button data-i="10" data-c="B">B</button><button data-i="11" data-c="O">O</button><button data-i="12" data-c="D">D</button><button data-i="13" data-c="E">E</button></span></h1>
+<p class="gh-sub" data-gh="sub" data-p="dusk" style="position: absolute; left: 0; right: 0; margin: 0; padding: 0 16px; display: grid; justify-items: center; text-align: center; font: italic 400 clamp(15px, 1.45vw, 21px)/1.15 'Instrument Serif', Georgia, serif; letter-spacing: 0.03em; text-transform: lowercase; pointer-events: none">
+<span class="gh-d" style="color: #1a0d24; text-shadow: 0 0 18px rgba(255, 255, 255, 0.45)">Technology leader · Lifelong learner</span>
+<span class="gh-k" style="color: #fff0d2; text-shadow: 0 1px 14px rgba(40, 10, 40, 0.5)">After-hours <span style="text-transform: none">AI</span> builder</span>
+<span class="gh-n" style="color: #e9e4ff; text-shadow: 0 1px 14px rgba(8, 6, 30, 0.6)">Sleep enthusiast</span>
+</p>
+<div style="position: absolute; left: 0; right: 0; bottom: clamp(14px, 3vw, 30px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; padding: 0 14px; pointer-events: none">
+<p style="margin: 0; padding: 14px 18px; border-radius: 999px; background: rgba(12, 6, 26, 0.62); color: #ffffff; font: 500 15px/1.2 'DM Sans', system-ui, sans-serif">Drag the sun. Tap the letters.</p>
+<button class="gh-snd" style="pointer-events: auto; min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #ffffff; color: #1a0b1e; font: 600 15px 'DM Sans', system-ui, sans-serif; cursor: pointer">Turn sound on</button>
+</div>
+</div>
+<script>
+class DCLogic {
+  constructor() { this.props = {}; this.state = {}; }
+  setState(s) { Object.assign(this.state, s); if (this.onState) this.onState(); }
+}
+class Component extends DCLogic {
+  renderVals() {
+    if (!this.h) {
+      this.h = {
+        setRoot: (el) => { if (el) this.root = el; },
+        setSky: (el) => { if (el) this.cv = el; },
+        move: (e) => {
+          if (!this.root) return;
+          const onBtn = e.target && e.target.closest && e.target.closest('button');
+          if (onBtn && (e.type === 'pointerdown' || e.pointerType !== 'mouse')) return;
+          const r = this.root.getBoundingClientRect();
+          this.tx = (e.clientX - r.left) / r.width;
+          this.ty = (e.clientY - r.top) / r.height;
+          this.last = performance.now();
+        },
+        hit: (e) => {
+          const b = e.target && e.target.closest && e.target.closest('button');
+          if (!b || !this.root) return;
+          const i = Number(b.getAttribute('data-i'));
+          if (!this.still && b.animate) {
+            const kf = [{ transform: 'translateY(0)' }, { transform: 'translateY(-0.22em)', offset: 0.35 }, { transform: 'translateY(0)' }];
+            const op = { duration: 460, easing: 'cubic-bezier(.3,.6,.4,1)' };
+            b.animate(kf, op);
+            const sh = this.root.querySelectorAll('[data-gh="shadow"] i')[i];
+            if (sh) sh.animate(kf, op);
+          }
+          if (this.sound && this.ac) this.note(i);
+        },
+        toggle: () => {
+          const on = !this.sound;
+          if (on) {
+            if (!this.audio()) return;
+            this.ac.resume();
+            this.master.gain.setTargetAtTime(0.9, this.ac.currentTime, 0.5);
+          } else if (this.ac) {
+            this.master.gain.setTargetAtTime(0, this.ac.currentTime, 0.12);
+          }
+          this.sound = on; this.setState({ sound: on });
+        }
+      };
+    }
+    return Object.assign({ soundLabel: (this.state || {}).sound ? 'Turn sound off' : 'Turn sound on' }, this.h);
+  }
+  audio() {
+    if (this.ac) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    const ac = this.ac = new AC();
+    const master = this.master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+    const fx = this.fx = ac.createGain(); fx.connect(master);
+    const dl = ac.createDelay(1); dl.delayTime.value = 0.31;
+    const fb = ac.createGain(); fb.gain.value = 0.32;
+    fx.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(master);
+    const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+    const bp = this.windF = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 0.5;
+    const wg = this.wind = ac.createGain(); wg.gain.value = 0.04;
+    src.connect(bp); bp.connect(wg); wg.connect(master); src.start();
+    const lp = this.padF = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(master);
+    this.pads = [[130.81, 196, 329.63, 587.33], [110, 196, 329.63, 523.25], [87.31, 220, 329.63, 523.25]].map((chord) => {
+      const g = ac.createGain(); g.gain.value = 0; g.connect(lp);
+      chord.forEach((f, i) => {
+        [-4, 4].forEach((det) => {
+          const o = ac.createOscillator(); o.type = i < 2 ? 'triangle' : 'sine';
+          o.frequency.value = f; o.detune.value = det;
+          const og = ac.createGain(); og.gain.value = i === 3 ? 0.1 : 0.22;
+          o.connect(og); og.connect(g); o.start();
+        });
+      });
+      return g;
+    });
+    this.nextChirp = 0;
+    return true;
+  }
+  note(i) {
+    const ac = this.ac, t = ac.currentTime;
+    const f = [196, 220, 261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66][i] || 440;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.24, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+    const o = ac.createOscillator(); o.frequency.value = f;
+    const o2 = ac.createOscillator(); o2.frequency.value = f * 4;
+    const g2 = ac.createGain();
+    g2.gain.setValueAtTime(0.25, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(this.fx);
+    o.start(t); o2.start(t); o.stop(t + 1.4); o2.stop(t + 0.3);
+  }
+  chirp(vol) {
+    const ac = this.ac, n = 2 + Math.floor(Math.random() * 4), f0 = 2300 + Math.random() * 1900;
+    const out = ac.createGain(); out.gain.value = vol;
+    if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.random() * 1.6 - 0.8; out.connect(p); p.connect(this.fx); } else out.connect(this.fx);
+    let t = ac.currentTime + 0.02;
+    for (let k = 0; k < n; k++) {
+      const o = ac.createOscillator(), g = ac.createGain(), d = 0.05 + Math.random() * 0.07, fa = f0 * (0.9 + Math.random() * 0.3);
+      o.frequency.setValueAtTime(fa, t);
+      o.frequency.exponentialRampToValueAtTime(fa * (Math.random() < 0.5 ? 1.35 : 0.75), t + d);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(1, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + d + 0.02);
+      t += d + 0.03 + Math.random() * 0.06;
+    }
+  }
+  mix(t, e, day, dusk, night) {
+    const ac = this.ac, now = ac.currentTime;
+    this.pads[0].gain.setTargetAtTime(day * 0.1, now, 0.4);
+    this.pads[1].gain.setTargetAtTime(dusk * 0.1, now, 0.4);
+    this.pads[2].gain.setTargetAtTime(night * 0.1, now, 0.4);
+    this.padF.frequency.setTargetAtTime(500 + e * 1600, now, 0.4);
+    this.wind.gain.setTargetAtTime(0.035 + 0.02 * Math.sin(t * 0.23) + 0.01 * Math.sin(t * 0.71), now, 0.3);
+    this.windF.frequency.setTargetAtTime(380 + 160 * Math.sin(t * 0.17), now, 0.5);
+    if (night < 0.4 && now > this.nextChirp) {
+      this.chirp(0.03 * (1 - night));
+      this.nextChirp = now + 0.5 + Math.random() * 2.6 / (0.4 + day);
+    }
+  }
+  phase() {
+    const k = this.props.start ?? 'Local time', d = new Date();
+    const hr = k === 'Sunrise' ? 6.6 : k === 'Noon' ? 12 : k === 'Sunset' ? 17.4 : k === 'Midnight' ? 0 : d.getHours() + d.getMinutes() / 60;
+    const target = (((hr - 6) / 24) % 1 + 1) % 1 * 6.2832;
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (this.warp(m) < target) lo = m; else hi = m; }
+    this.startKey = k; this.p0 = lo; this.t0 = performance.now();
+  }
+  warp(p) { return p * 6.2832 - 0.3 * Math.sin(p * 12.5664); }
+  sunAt(p) { const a = this.warp(p); return [0.5 - Math.cos(a) * 0.42, 0.62 - Math.sin(a) * 0.52]; }
+  scene() {
+    const R = Math.random;
+    this.stars = []; for (let i = 0; i < 150; i++) this.stars.push({ x: R(), y: Math.pow(R(), 1.3), r: 0.8 + R() * 1.4, sp: 0.6 + R() * 2.2, ph: R() * 6.28 });
+    this.clouds = []; for (let i = 0; i < 5; i++) {
+      const bl = []; for (let j = 0; j < 5; j++) bl.push({ dx: (R() - 0.5) * 0.26, dy: (R() - 0.5) * 0.04, r: 0.05 + R() * 0.06 });
+      this.clouds.push({ x: R() * 1.3, y: 0.08 + R() * 0.34, s: 0.7 + R() * 0.8, sp: 0.004 + R() * 0.006, bl: bl });
+    }
+    this.shots = []; this.nextShot = 0; this.flock = null; this.nextBirds = 0;
+  }
+  draw(now, dt, day, dusk, night, mx, my) {
+    const cv = this.cv; if (!cv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+    const pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const t = now / 1000, hz = H * 0.62, u = Math.min(W, H);
+    if (night > 0.02) {
+      g.fillStyle = '#ffffff';
+      for (const s of this.stars) { g.globalAlpha = night * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph))); g.fillRect(s.x * W, s.y * hz, s.r, s.r); }
+      g.globalAlpha = 1;
+      const x = mx * W, y = my * H, r = u * 0.045;
+      const gl = g.createRadialGradient(x, y, r * 0.9, x, y, r * 4.5);
+      gl.addColorStop(0, 'rgba(200,210,255,' + (0.35 * night).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(200,210,255,0)');
+      g.fillStyle = gl; g.beginPath(); g.arc(x, y, r * 4.5, 0, 6.283); g.fill();
+      g.globalAlpha = night; g.fillStyle = '#f4f0e2'; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+      g.fillStyle = 'rgba(120,120,150,0.22)';
+      [[-0.3, -0.2, 0.22], [0.25, 0.15, 0.3], [-0.1, 0.45, 0.15]].forEach((c) => { g.beginPath(); g.arc(x + c[0] * r, y + c[1] * r, c[2] * r, 0, 6.283); g.fill(); });
+      g.globalAlpha = 1;
+      if (!this.still && night > 0.6 && now > this.nextShot) {
+        this.shots.push({ x: W * (0.1 + Math.random() * 0.7), y: hz * (0.05 + Math.random() * 0.35), vx: W * 0.4 * (Math.random() < 0.5 ? -1 : 1), vy: hz * 0.22, t0: now });
+        this.nextShot = now + 2500 + Math.random() * 4500;
+      }
+      this.shots = this.shots.filter((s) => now - s.t0 < 900);
+      g.lineWidth = 1.6; g.lineCap = 'round';
+      for (const s of this.shots) {
+        const a = (now - s.t0) / 900, hx = s.x + s.vx * a, hy = s.y + s.vy * a, qx = hx - s.vx * 0.13, qy = hy - s.vy * 0.13;
+        const lg = g.createLinearGradient(hx, hy, qx, qy);
+        lg.addColorStop(0, 'rgba(255,255,255,' + (Math.sin(a * 3.1416) * night).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.strokeStyle = lg; g.beginPath(); g.moveTo(hx, hy); g.lineTo(qx, qy); g.stroke();
+      }
+    }
+    const cr = Math.round(day * 255 + dusk * 255 + night * 74), cg = Math.round(day * 255 + dusk * 172 + night * 76), cb = Math.round(day * 255 + dusk * 138 + night * 132);
+    const ca = day * 0.5 + dusk * 0.6 + night * 0.38, col = 'rgba(' + cr + ',' + cg + ',' + cb + ',';
+    for (const c of this.clouds) {
+      if (!this.still) { c.x += c.sp * dt / 1000; if (c.x > 1.3) c.x = 0; }
+      const bx = c.x * W * 1.3 - W * 0.15, by = c.y * H;
+      for (const b of c.bl) {
+        const x = bx + b.dx * u * c.s * 2, y = by + b.dy * u, r = b.r * u * c.s * 1.6;
+        const rg = g.createRadialGradient(x, y, 0, x, y, r);
+        rg.addColorStop(0, col + ca.toFixed(3) + ')'); rg.addColorStop(1, col + '0)');
+        g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+      }
+    }
+    if (!this.still && !this.flock && dusk > 0.45 && now > this.nextBirds) {
+      const bs = []; for (let i = 0; i < 9; i++) bs.push({ k: i - 4 + (Math.random() - 0.5) * 0.5, ph: Math.random() * 6.28 });
+      this.flock = { t0: now, dir: Math.random() < 0.5 ? 1 : -1, y: 0.1 + Math.random() * 0.1, bs: bs };
+    }
+    if (this.flock) {
+      const f = this.flock, pr = (now - f.t0) / 9000, sz = u * 0.016;
+      if (pr > 1) { this.flock = null; this.nextBirds = now + 10000; }
+      else {
+        const fx = f.dir > 0 ? -0.1 * W + pr * 1.2 * W : 1.1 * W - pr * 1.2 * W, fy = f.y * H + Math.sin(pr * 6) * u * 0.012;
+        g.strokeStyle = 'rgba(26,11,30,0.85)'; g.lineWidth = Math.max(1.5, u * 0.004); g.lineCap = 'round'; g.lineJoin = 'round';
+        for (const b of f.bs) {
+          const x = fx - f.dir * Math.abs(b.k) * sz * 2.4, y = fy + b.k * sz * 1.2, fl = Math.sin(t * 9 + b.ph) * sz * 0.6;
+          g.beginPath(); g.moveTo(x - sz, y - fl); g.lineTo(x, y); g.lineTo(x + sz, y - fl); g.stroke();
+        }
+      }
+    }
+  }
+  componentDidMount() {
+    this.root = this.root || document.querySelector('[data-gh="root"]');
+    this.cv = this.cv || document.querySelector('[data-gh="sky"]');
+    this.still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.scene(); this.phase();
+    const p = this.sunAt(this.p0);
+    this.cx = this.tx = p[0]; this.cy = this.ty = p[1]; this.last = -1e9;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    let prev = performance.now();
+    const tick = (now) => {
+      this.raf = requestAnimationFrame(tick);
+      if (!this.root) return;
+      const dt = Math.min(50, now - prev); prev = now;
+      if ((this.props.start ?? 'Local time') !== this.startKey) { this.phase(); this.last = -1e9; }
+      if (now - this.last > 4000) {
+        const q = this.sunAt(this.still ? this.p0 : (this.p0 + (now - this.t0) / 60000) % 1);
+        this.tx = q[0]; this.ty = q[1];
+      }
+      this.cx += (this.tx - this.cx) * 0.06;
+      this.cy += (this.ty - this.cy) * 0.06;
+      const e = clamp((0.62 - this.cy) / 0.55, 0, 1);
+      const night = clamp((this.cy - 0.6) / 0.1, 0, 1);
+      let day = clamp((e - 0.2) / 0.4, 0, 1); day = day * day * (3 - 2 * day);
+      const dusk = (1 - day) * (1 - night);
+      const mx = 1 - this.cx, my = 0.68 - clamp((this.cy - 0.66) / 0.3, 0, 1) * 0.5;
+      let lx = this.cx, el = e, shade = 0.8 * (1 - night * 2);
+      if (night >= 0.5) { lx = mx; el = clamp((0.62 - my) / 0.55, 0, 1); shade = 0.5 * (night * 2 - 1) * Math.min(1, el * 6); }
+      const s = this.root.style;
+      s.setProperty('--sx', this.cx.toFixed(4));
+      s.setProperty('--sy', this.cy.toFixed(4));
+      s.setProperty('--day', day.toFixed(3));
+      s.setProperty('--dusk', dusk.toFixed(3));
+      s.setProperty('--night', night.toFixed(3));
+      s.setProperty('--len', (-Math.min(5, 0.45 / (el + 0.08))).toFixed(3));
+      s.setProperty('--skew', clamp((0.5 - lx) * 150, -64, 64).toFixed(2) + 'deg');
+      s.setProperty('--shade', Math.max(0, shade).toFixed(3));
+      s.setProperty('--ink', 'rgb(' + Math.round(21 + night * 139) + ',' + Math.round(10 + night * 140) + ',' + Math.round(30 + night * 170) + ')');
+      let ph = this.ph || 'dusk';
+      if (night > 0.6) ph = 'night'; else if (day > 0.5) ph = 'day'; else if (night < 0.4 && day < 0.4) ph = 'dusk';
+      if (ph !== this.ph) {
+        this.ph = ph;
+        const sub = this.root.querySelector('[data-gh="sub"]');
+        if (sub) sub.setAttribute('data-p', ph);
+      }
+      this.draw(now, dt, day, dusk, night, mx, my);
+      if (this.sound && this.ac) this.mix(now / 1000, e, day, dusk, night);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    if (this.ac) this.ac.close();
+  }
+}
+(function () {
+  const c = new Component();
+  const root = document.querySelector('[data-gh="root"]');
+  const btn = root.querySelector('.gh-snd');
+  const v = c.renderVals();
+  v.setRoot(root);
+  v.setSky(root.querySelector('[data-gh="sky"]'));
+  root.addEventListener('pointermove', v.move);
+  root.addEventListener('pointerdown', v.move);
+  root.querySelector('h1').addEventListener('click', v.hit);
+  btn.addEventListener('click', v.toggle);
+  c.onState = function () { btn.textContent = c.renderVals().soundLabel; };
+  c.componentDidMount();
+  window.__goldenHour = c;
+})();
+</script>
+</body>
+</html>
