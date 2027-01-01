@@ -319,3 +319,6 @@ export function coach(fen, uci, before, after) {
   r.text = text; r.tip = tip;
   return r;
 }
+
+// The whole sentence for a move. A mating move is "It is checkmate", not "White is checkmate".
+export const tells = (f, n = 2) => (f.facts[0].k === "mate" ? "It " : SIDE[f.m.color] + " ") + say(f, n) + ".";

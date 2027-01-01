@@ -25,6 +25,11 @@ node 7-verify.mjs 0 1     # check every technique position with the engine
 
 tools/work keeps the engine scores and the pool of positions. 4-positions.mjs and 5-compose.mjs make new positions. The test-*.mjs files run the real page in a simulated browser, for example node test-rules.mjs.
 
+The voice has one sound file for each sentence, in audio/. To record new or changed sentences, put kokoro-v1.0.onnx and voices-v1.0.bin from the [kokoro-onnx releases](https://github.com/thewh1teagle/kokoro-onnx/releases) in tools/model, install the Python packages kokoro-onnx and numpy, and have ffmpeg ready:
+
+node 8-voice-texts.mjs                       # list every sentence
+python3 9-voice-record.py 0 1 ../audio       # record the ones that are missing (slow)
+
 What to know
 
 - No list holds every possible opening line. These are the ones with a name.

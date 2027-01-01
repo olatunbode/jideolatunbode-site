@@ -1,5 +1,6 @@
 // Techniques: short lessons with positions to solve, and endings to play out against the engine.
-import { read, stop, muteButton } from "./voice.js";
+import { say as speak, ready, stop, muteButton } from "./voice.js";
+import { moveTalk, moveName } from "./spoken.js";
 import { wit, pick, FIRST } from "./wit.js";
 import { Board, mini, legal, checked } from "./board.js";
 import { facts, say, SIDE, NAME, win, toMove } from "./explain.js";
@@ -35,8 +36,8 @@ export function show(root, slug) {
   root.innerHTML = `<div class="stage wrap"><div class="bd"><div class="bar"><button class="bk" data-go="techniques" aria-label="Back">${icon.back}</button><div><h1>${esc(t.n)}</h1><p id="sb"></p></div></div><div id="bd"></div><div class="under"><div class="strip" id="st"></div>${muteButton()}</div></div><div class="pn"><div class="card" id="cd" aria-live="polite"></div><div class="acts" id="ac"></div><div class="dots" id="dt"></div></div></div>`;
   const card = $("#cd", root), acts = $("#ac", root);
   board = new Board($("#bd", root), { move: (a, b, p) => mine(a + b + (p || "")) });
-  // voice: true reads the card, "after" waits for the sentence before it, false only stops the last one.
-  const tell = wit(), put = (text, buttons = "", voice = true) => { card.innerHTML = text; acts.innerHTML = buttons; if (voice) read(card, voice === "after"); else stop(); };
+  // talk: what the voice says, only ever a move and why. after: wait for the sentence before it.
+  const tell = wit(), put = (text, buttons = "", talk = null, after = false) => { card.innerHTML = text; acts.innerHTML = buttons; if (talk) speak(talk, after); else if (!after) stop(true); };
   const item = () => t.items[Math.max(0, n)];
   const dots = () => {
     $("#sb", root).textContent = n < 0 ? "The idea" : (t.k === "play" ? "Ending " : "Position ") + (n + 1) + " of " + t.items.length;
@@ -56,7 +57,7 @@ export function show(root, slug) {
     const nx = path[i], f = i ? facts(c.history({ verbose: true })[i - 1].before, path[i - 1]) : null;
     draw(nx ? { arrows: [[nx.slice(0, 2), nx.slice(2, 4), c.turn() === side ? "good" : "soft"]] } : {});
     put(`${i ? `<h2>${esc(SIDE[f.m.color] + " plays " + f.m.san)}</h2><p>It ${esc(say(f, 3))}.</p>` : `<p class="idea">${esc(t.i)}</p>`}${i && i < path.length ? "" : `<p><b>How to find it.</b> ${esc(t.h)}</p><p><b>${t.g === "Endgames" ? "Take care." : "On the other side."}</b> ${esc(t.d)}</p>`}`,
-      (path.length ? (i < path.length ? btn("step", i ? "Next" + icon.next : "See it on the board", "ghost") : btn("first", "Again", "ghost")) : "") + btn("go", t.k === "play" ? "Play it out" : "Solve positions", "hot"));
+      (path.length ? (i < path.length ? btn("step", i ? "Next" + icon.next : "See it on the board", "ghost") : btn("first", "Again", "ghost")) : "") + btn("go", t.k === "play" ? "Play it out" : "Solve positions", "hot"), f && moveTalk(f, 3));
     idea.i = i; board.show();
   }
 
@@ -65,6 +66,7 @@ export function show(root, slug) {
     const x = item(); c = new Chess(fenOf(t, x));
     if (t.k === "play") return openPlay(x);
     side = c.turn(); path = x[1].split(" "); open.at = 0; draw();
+    { const d = new Chess(c.fen()); ready(path.flatMap((u, i) => { const f = facts(d.fen(), u); d.move(f.m.san); return i % 2 ? moveName(f.m) : moveTalk(f, 3); })); }
     const mate = /mate/.test(t.s);
     put(`<h2>${SIDE[side]} to move</h2><p>${x[2] ? "Pattern: " + esc(x[2]) + "." : mask ? "Find the best move." : mate ? "Find the checkmate" + (path.length > 1 ? " in " + (path.length + 1) / 2 + "." : ".") : t.s === "stop-the-threat" ? "Only one move holds." : t.g === "Better habits" ? "Find the move that fits this habit." : "Use a " + esc(t.n.toLowerCase().replace(/^remove.*/, "capture that removes a defender").replace(/^loose pieces/, "capture of a loose piece").replace(/^trapped piece/, "move that traps a piece").replace(/^promotion tactics/, "promotion trick")) + " to win something."}</p>`, btn("hint", "Hint", "ghost") + btn("skip", "Skip", "ghost"));
   }
@@ -77,16 +79,16 @@ export function show(root, slug) {
     }
     const f = facts(c.fen(), u), w = tell(f); c.move(m.san); open.at++;
     if (last || x.isCheckmate()) return won(f, "", w);
-    busy = true; draw(); put(`<h2 class="ok">Right: ${esc(m.san)}</h2><p>It ${esc(say(f, 3))}.${esc(w.joke)}</p>`);
+    busy = true; draw(); put(`<h2 class="ok">Right: ${esc(m.san)}</h2><p>It ${esc(say(f, 3))}.${esc(w.joke)}</p>`, "", moveTalk(f, 3, w.joke));
     const tk = token; await wait(700); if (dead || tk !== token) return;
     const r = c.move(toMove(path[open.at])); open.at++; busy = false; draw();
-    put(`<h2>${esc(SIDE[r.color])} answers ${esc(r.san)}</h2><p>Right so far. Finish it.</p>`, btn("hint", "Hint", "ghost"), "after");
+    put(`<h2>${esc(SIDE[r.color])} answers ${esc(r.san)}</h2><p>Right so far. Finish it.</p>`, btn("hint", "Hint", "ghost"), moveName(r), true);
   }
   const after = () => t.items.findIndex((x, i) => i > n && !solved(t, x));
   function won(f, text, w) {
     busy = true; mark(t, item(), slips < 3); draw(); dots();
-    const nx = after(), lab = t.k !== "play" && item()[3];
-    put(`<h2 class="ok">${slips > 2 ? "That is the answer" : slips ? "Solved" : "Solved first time"}</h2><p>${text || esc(f.m.san) + " " + esc(say(f, 3)) + "." + esc(slips ? w.joke : w.joke || " " + pick(FIRST))}</p>${slips > 2 ? `<p class="note">Play it again without the answer to earn the tick.</p>` : ""}${lab ? `<p class="note">Technique: ${esc(lab)}</p>` : ""}`, (nx >= 0 ? btn("nextp", "Next position", "hot") : btn("home", "All techniques", "hot")) + btn("redo", "Again", slips > 2 ? "hot" : "ghost"));
+    const joke = w ? (slips ? w.joke : w.joke || " " + pick(FIRST)) : "", nx = after(), lab = t.k !== "play" && item()[3];
+    put(`<h2 class="ok">${slips > 2 ? "That is the answer" : slips ? "Solved" : "Solved first time"}</h2><p>${text || esc(f.m.san) + " " + esc(say(f, 3)) + "." + esc(joke)}</p>${slips > 2 ? `<p class="note">Play it again without the answer to earn the tick.</p>` : ""}${lab ? `<p class="note">Technique: ${esc(lab)}</p>` : ""}`, (nx >= 0 ? btn("nextp", "Next position", "hot") : btn("home", "All techniques", "hot")) + btn("redo", "Again", slips > 2 ? "hot" : "ghost"), w && moveTalk(f, 3, joke), !w);
   }
 
   // ---- endings played against the engine at full strength
@@ -112,7 +114,7 @@ export function show(root, slug) {
   async function minePlay(u) {
     const tk = token, g = item()[2], m = c.move(toMove(u)); busy = true; draw();
     if (c.isGameOver()) return endPlay();
-    put(`<h2>${esc(m.san)}</h2><p>Checking it.</p>`, "", false);
+    put(`<h2>${esc(m.san)}</h2><p>Checking it.</p>`);
     try {
       const r = await look(c.fen()); if (dead || tk !== token || !r) return;
       const w = 100 - win(r.lines[0]); // from your side
@@ -121,8 +123,8 @@ export function show(root, slug) {
         if (w < 75) return fail(m.san + " lets the win slip", "The engine no longer sees a win for you. " + item()[3]);
         if (g === "queen" && m.promotion === "q") return won(null, "A new queen, and she is safe.");
       }
-      c.move(toMove(r.best)); busy = false; draw(); if (c.isGameOver()) return endPlay();
-      put(`<h2>${esc(m.san)} is fine</h2><p>${SIDE[side === "w" ? "b" : "w"]} answers ${esc(c.history().pop())}.${g === "draw" ? " " + left + " moves to go." : r.lines[0].mate ? " Checkmate can come in " + Math.abs(r.lines[0].mate) + " moves or fewer." : ""}</p>`, btn("hint", "Hint", "ghost") + btn("redo", "Start again", "ghost"));
+      const answer = c.move(toMove(r.best)); busy = false; draw(); if (c.isGameOver()) return endPlay();
+      put(`<h2>${esc(m.san)} is fine</h2><p>${SIDE[side === "w" ? "b" : "w"]} answers ${esc(c.history().pop())}.${g === "draw" ? " " + left + " moves to go." : r.lines[0].mate ? " Checkmate can come in " + Math.abs(r.lines[0].mate) + " moves or fewer." : ""}</p>`, btn("hint", "Hint", "ghost") + btn("redo", "Start again", "ghost"), moveName(answer));
     } catch (e) { fail("The engine stopped", e.message + "."); }
   }
 
@@ -134,7 +136,7 @@ export function show(root, slug) {
     const f = facts(c.fen(), u);
     draw(slips > 2 ? { arrows: [[u.slice(0, 2), u.slice(2, 4)]] } : { glow: [u.slice(0, 2)] });
     card.innerHTML = slips > 2 ? `<h2>Play ${esc(f.m.san)}</h2><p>It ${esc(say(f, 3))}.</p>` : `<h2>Look at the ${NAME[f.m.piece]} on ${f.m.from}</h2><p>That piece moves. Tap Hint again to see where.</p>`;
-    read(card);
+    if (slips > 2) speak(t.k === "play" ? moveName(f.m) : moveTalk(f, 3)); else stop(true);
   }
   on(root, "[data-n]", (b) => (+b.dataset.n < 0 ? idea() : open(+b.dataset.n)));
   on(root, "[data-act]", (b) => ({

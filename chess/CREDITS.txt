@@ -33,4 +33,6 @@ POSSIBILITY OF SUCH DAMAGE.
 
 Piece drawings: Colin M.L. Burnett, GPLv2 or later, used here under GPLv3, from https://github.com/lichess-org/lila (public/piece/cburnett). Put into css/pieces.css, drawings unchanged. https://en.wikipedia.org/wiki/User:Cburnett
 
+Voice: the sentences in audio/ were made with Kokoro-82M by hexgrad, voice af_heart. Apache License 2.0. It is a computer voice, not a recording of a person. https://github.com/hexgrad/kokoro. Run with kokoro-onnx by thewh1teagle, MIT, https://github.com/thewh1teagle/kokoro-onnx.
+
 Typeface: Barlow by Jeremy Tribby, SIL Open Font License, loaded from Google Fonts.

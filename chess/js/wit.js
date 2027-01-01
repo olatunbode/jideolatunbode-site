@@ -1,5 +1,5 @@
 // Short jokes for the lessons. Each one hangs on a fact that was checked on the board, so it is only said when it is true.
-const LINES = {
+export const LINES = {
   mate: ["Good night, Your Majesty.", "Handshakes all round."],
   passant: ["Yes, that is a real rule."],
   promote: ["From intern to chief executive.", "Best promotion in the building."],

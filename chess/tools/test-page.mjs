@@ -27,6 +27,7 @@ globalThis.fetch = async (u) => {
 };
 URL.createObjectURL = (b) => { const k = "blob:" + n++; blobs.set(k, b); return k; };
 URL.revokeObjectURL = () => {};
+globalThis.Audio = class { pause() {} async play() {} }; // silent; test-voice.mjs puts a talking one here
 const PRE = `const { parentPort: P } = require("worker_threads");
 const vm = require("vm");
 globalThis.self = globalThis;

@@ -1,10 +1,11 @@
 // Learn: the list of openings, one opening's page, the line trainer, the branch explorer and mixed practice.
 import { B, find, kids, nodeAt, reply, short } from "./book.js";
 import { Board, mini, legal, checked } from "./board.js";
-import { facts, say, SIDE, NAME } from "./explain.js";
+import { facts, say, tells, SIDE, NAME } from "./explain.js";
 import { S, save, practised, due, known } from "./store.js";
 import { Chess } from "./chess.js";
-import { read, say as speak, stop, muteButton } from "./voice.js";
+import { say as speak, ready, stop, muteButton } from "./voice.js";
+import { moveTalk } from "./spoken.js";
 import { wit, pick, INTRO, WRONG, CLEAN } from "./wit.js";
 import { ctx, esc, go, on, $, fromSans, ucis, notation, verdict, pawns, strip, keepInView, wait, icon } from "./ui.js";
 
@@ -109,16 +110,18 @@ export function trainer(root, id) {
     root.querySelectorAll("[data-sd]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sd === side));
     root.firstChild.classList.toggle("watching", mode === "watch");
   };
-  const tell = wit(), texts = moves.map((u, i) => { const x = facts(fens[i], u), w = tell(x); return `${SIDE[x.m.color]} ${say(x, w.most)}.${w.joke}`; });
-  const why = (i) => texts[i];
-  const show = (html, after) => { ui.card.innerHTML = html; read(ui.card, after); };
+  const tell = wit(), told = moves.map((u, i) => { const x = facts(fens[i], u), w = tell(x); return { text: tells(x, w.most) + w.joke, talk: moveTalk(x, w.most, w.joke) }; });
+  const why = (i) => told[i].text;
+  ready(told.flatMap((x) => x.talk));
+  // The voice only says moves: the move and why. Everything else is for reading.
+  const show = (html, ply, after) => { ui.card.innerHTML = html; if (ply) speak(told[ply - 1].talk, after); else if (!after) stop(true); };
   const nameAt = (i) => { const n = i ? find(fens[i]) : null; return n?.line && n.line.name; };
 
   function watch() {
     draw();
     const n = nodeAt(l.end), nm = nameAt(ply);
     if (!ply) show(`<h2>${esc(l.name)}</h2><p>${esc(f.i)} ${esc(INTRO[f.slug] || "")}</p><p class="note">${moves.length} moves. Tap Next to start.</p>`);
-    else show(`<h2>${esc((ply % 2 ? (ply + 1) / 2 + ". " : ply / 2 + "... ") + l.sans[ply - 1])}</h2><p>${esc(why(ply - 1))}</p>${nm && nm !== nameAt(ply - 1) ? `<p class="note">Named here: ${esc(nm)}</p>` : ""}${ply === moves.length ? `<p class="end">${esc(verdict(n.cp))} (${pawns(n.cp)}). ${n.best && Math.abs(n.cp) < 9000 ? "The engine would play " + esc(sanOf(fens[ply], n.best)) + " next." : ""}</p>` : ""}`);
+    else show(`<h2>${esc((ply % 2 ? (ply + 1) / 2 + ". " : ply / 2 + "... ") + l.sans[ply - 1])}</h2><p>${esc(why(ply - 1))}</p>${nm && nm !== nameAt(ply - 1) ? `<p class="note">Named here: ${esc(nm)}</p>` : ""}${ply === moves.length ? `<p class="end">${esc(verdict(n.cp))} (${pawns(n.cp)}). ${n.best && Math.abs(n.cp) < 9000 ? "The engine would play " + esc(sanOf(fens[ply], n.best)) + " next." : ""}</p>` : ""}`, ply);
     ui.acts.innerHTML = btn("prev", icon.back + "Back", "ghost", !ply) + (ply < moves.length ? btn("next", "Next" + icon.next, "hot") : btn("topractise", "Now practise it", "hot"));
   }
   async function start() {
@@ -132,8 +135,8 @@ export function trainer(root, id) {
     busy = true; draw(); await wait(ply ? 550 : 800); if (dead || t !== token) return;
     const w = why(ply), foe = SIDE[side === "w" ? "b" : "w"]; ply++; busy = false; draw();
     // Your own move stays on the card, and the voice finishes it before it reads the reply.
-    const mine = ply > 1 ? `<p class="note" data-quiet>You played ${esc(l.sans[ply - 2])}. ${esc(why(ply - 2))}</p>` : "";
-    show(`<h2>${esc(foe)} played ${esc(l.sans[ply - 1])}</h2><p>${esc(w)}${ply < moves.length ? " Your move." : ""}</p>${mine}`, true);
+    const mine = ply > 1 ? `<p class="note">You played ${esc(l.sans[ply - 2])}. ${esc(why(ply - 2))}</p>` : "";
+    show(`<h2>${esc(foe)} played ${esc(l.sans[ply - 1])}</h2><p>${esc(w)}${ply < moves.length ? " Your move." : ""}</p>${mine}`, ply, true);
     if (ply >= moves.length) return done(`${foe} played ${l.sans[ply - 1]}. ${w}`);
     board.announce(l.sans[ply - 1]);
   }
@@ -141,7 +144,7 @@ export function trainer(root, id) {
     const c = new Chess(fens[ply]), t = token;
     if (u === moves[ply]) {
       const w = why(ply); ply++; wrong = 0; draw();
-      show(`<h2 class="ok">Right: ${esc(l.sans[ply - 1])}</h2><p>${esc(w)}</p>`);
+      show(`<h2 class="ok">Right: ${esc(l.sans[ply - 1])}</h2><p>${esc(w)}</p>`, ply);
       return theirs(t);
     }
     const m = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }), n = find(c.fen());
@@ -156,13 +159,13 @@ export function trainer(root, id) {
     if (!force) { misses++; wrong++; }
     if (wrong < 2) { draw({ glow: [moves[ply].slice(0, 2)] }); show(`<h2>Look at the ${NAME[hist[ply].piece]} on ${hist[ply].from}</h2><p>It moves next. It is practically waving at you. Tap Hint again to see where.</p>`); return; }
     draw({ arrows: [[moves[ply].slice(0, 2), moves[ply].slice(2, 4)]] });
-    show(`<h2>The move is ${esc(l.sans[ply])}</h2><p>${esc(why(ply))} Play it to go on.</p>`);
+    show(`<h2>The move is ${esc(l.sans[ply])}</h2><p>${esc(why(ply))} Play it to go on.</p>`, ply + 1);
   }
   function done(last) {
     busy = false; draw();
     const clean = !misses, days = practised(id, clean), n = nodeAt(l.end);
     const sib = f.k.find((k) => k !== id && !known(k)) || f.lines.find((x) => x.id !== id && !known(x.id))?.id;
-    show(`<h2 class="ok">${clean ? "You know this line" : "Line finished"}</h2><p>${clean ? "No mistakes. " + pick(CLEAN) + " It comes back for practice in " + days + (days === 1 ? " day." : " days.") : misses + (misses === 1 ? " slip" : " slips") + ". Play it once more without help and it counts as learned."}</p><p class="end">${esc(verdict(n.cp))} here (${pawns(n.cp)}).</p>${last ? `<p class="note" data-quiet>${esc(last)}</p>` : ""}`, true);
+    show(`<h2 class="ok">${clean ? "You know this line" : "Line finished"}</h2><p>${clean ? "No mistakes. " + pick(CLEAN) + " It comes back for practice in " + days + (days === 1 ? " day." : " days.") : misses + (misses === 1 ? " slip" : " slips") + ". Play it once more without help and it counts as learned."}</p><p class="end">${esc(verdict(n.cp))} here (${pawns(n.cp)}).</p>${last ? `<p class="note">${esc(last)}</p>` : ""}`, 0, true);
     ui.acts.innerHTML = btn("restart", "Again", clean ? "ghost" : "hot") + (sib ? btn("sib", "Next line", clean ? "hot" : "ghost") : "") + btn("engine", "Play on against the computer", "ghost wide");
     ui.acts.dataset.sib = sib || "";
   }
@@ -187,7 +190,7 @@ export function explore(root, slug) {
   const f = fam(slug); if (!f) return go("learn");
   let list = f.p ? ucis(fromSans(f.p.split(" "))) : [], side = f.s;
   const ui = stage(root, "Explore the branches", f.n, "o-" + f.slug);
-  const board = new Board(ui.el, { move: (a, b, p) => { list.push(a + b + (p || "")); draw(); after(1); } });
+  const board = new Board(ui.el, { move: (a, b, p) => { list.push(a + b + (p || "")); draw(); after(); } });
   function draw() {
     const c = new Chess(); let name = ""; const seen = [];
     for (const u of list) { c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); const n = find(c.fen()); if (n?.line) name = n.line.name; seen.push(n); }
@@ -198,10 +201,10 @@ export function explore(root, slug) {
       (ks.length ? `<p class="note">Known moves for ${SIDE[c.turn()]}</p><div class="rows">${ks.map((k) => `<button class="ln" data-uci="${k.uci}"><span><b>${esc(sanOf(c.fen(), k.uci))}</b><small>${esc(k.line ? k.line.name : k.w === 1 ? "leads to 1 named line" : "leads to " + k.w + " named lines")}</small></span><i>${pawns(k.cp)}</i></button>`).join("")}</div>` : n ? `<p class="note">The named lines end here.</p>` : "");
     ui.acts.innerHTML = btn("prev", icon.back + "Back", "ghost", !list.length) + btn("flip", "Turn board", "ghost") + btn("engine", "Play from here", "hot", c.isGameOver());
   }
-  const after = (n) => { const d = new Chess(); let last = null; for (const u of list) last = { fen: d.fen(), u, m: d.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) }; if (!n || !last) return read(ui.card); const x = facts(last.fen, last.u); speak([last.m.san, `${SIDE[last.m.color]} ${say(x)}`, ui.card.querySelector("h2").textContent]); };
-  on(root, "[data-uci]", (b) => { list.push(b.dataset.uci); draw(); after(1); });
-  on(root, "[data-ply]", (b) => { list = list.slice(0, +b.dataset.ply); draw(); after(1); });
-  on(root, "[data-act]", (b) => ({ prev() { list.pop(); draw(); after(1); }, flip() { side = side === "w" ? "b" : "w"; draw(); }, engine() { ctx.start = { moves: list, side, name: f.n }; go("play"); } })[b.dataset.act]());
+  const after = () => { const d = new Chess(); let last = null; for (const u of list) last = { fen: d.fen(), u, m: d.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }) }; if (last) speak(moveTalk(facts(last.fen, last.u), 2)); else stop(true); };
+  on(root, "[data-uci]", (b) => { list.push(b.dataset.uci); draw(); after(); });
+  on(root, "[data-ply]", (b) => { list = list.slice(0, +b.dataset.ply); draw(); after(); });
+  on(root, "[data-act]", (b) => ({ prev() { list.pop(); draw(); after(); }, flip() { side = side === "w" ? "b" : "w"; draw(); }, engine() { ctx.start = { moves: list, side, name: f.n }; go("play"); } })[b.dataset.act]());
   draw();
 }
 
@@ -220,16 +223,16 @@ export function drill(root, slug, side) {
     ui.acts.innerHTML = btn("hint", "Hint", "ghost") + btn("again", "New branch", "ghost");
     step(`<h2>${esc(f.n)}</h2><p>The opening is on the board. Answer with any known move.</p>`);
   }
-  const show = (html, after) => { ui.card.innerHTML = html; read(ui.card, after); };
-  async function step(html, after) {
+  const show = (html, talk, after) => { ui.card.innerHTML = html; if (talk) speak(talk, after); else if (!after) stop(true); };
+  async function step(html, talk, after) {
     const t = token, ks = kids(find(c.fen()));
-    show(html, after);
+    show(html, talk, after);
     if (!ks.length || c.isGameOver()) { busy = true; draw(); return end(); }
     if (c.turn() === side) { busy = false; draw(); return; }
     busy = true; draw(); await wait(700); if (dead || t !== token) return;
     const k = reply(c.fen(), c.turn(), Math.random, 90), x = facts(c.fen(), k.uci), w = tell(x, 2); c.move(x.m.san); wrong = 0;
     board.announce(x.m.san);
-    step(`<h2>${esc(SIDE[x.m.color])} played ${esc(x.m.san)}</h2><p>${esc(SIDE[x.m.color] + " " + say(x, w.most) + "." + w.joke)}</p>${k.line ? `<p class="note">${esc(k.line.name)}</p>` : ""}${mineText ? `<p class="note" data-quiet>${esc(mineText)}</p>` : ""}`, true);
+    step(`<h2>${esc(SIDE[x.m.color])} played ${esc(x.m.san)}</h2><p>${esc(tells(x, w.most) + w.joke)}</p>${k.line ? `<p class="note">${esc(k.line.name)}</p>` : ""}${mineText ? `<p class="note">${esc(mineText)}</p>` : ""}`, moveTalk(x, w.most, w.joke), true);
   }
   function mine(u) {
     const ks = kids(find(c.fen())), k = ks.find((x) => x.uci === u), x = facts(c.fen(), u);
@@ -239,12 +242,12 @@ export function drill(root, slug, side) {
     }
     const sgn = side === "w" ? 1 : -1, bestK = ks.reduce((a, b) => (b.cp * sgn > a.cp * sgn ? b : a)), gap = (bestK.cp - k.cp) * sgn, bs = sanOf(c.fen(), bestK.uci);
     const w = tell(x, 2); right++; wrong = 0; c.move(x.m.san); mineText = `You played ${x.m.san}. It ${say(x, w.most)}.`;
-    step(`<h2 class="ok">Right: ${esc(x.m.san)}</h2><p>It ${esc(say(x, w.most))}.${esc(w.joke)}</p>${gap > 60 ? `<p class="note">It is a known line, but the engine prefers ${esc(bs)}.</p>` : k.line ? `<p class="note">${esc(k.line.name)}</p>` : ""}`);
+    step(`<h2 class="ok">Right: ${esc(x.m.san)}</h2><p>It ${esc(say(x, w.most))}.${esc(w.joke)}</p>${gap > 60 ? `<p class="note">It is a known line, but the engine prefers ${esc(bs)}.</p>` : k.line ? `<p class="note">${esc(k.line.name)}</p>` : ""}`, moveTalk(x, w.most, w.joke));
   }
   const arrows = (ks) => ks.slice(0, 3).map((y, i) => [y.uci.slice(0, 2), y.uci.slice(2, 4), i ? "soft" : "good"]);
   function end() {
     const cp = find(c.fen())?.cp ?? 0;
-    show(`<h2 class="ok">End of the named lines</h2><p>${esc(title())}. ${right} right, ${slips} ${slips === 1 ? "slip" : "slips"}.</p><p class="end">${esc(verdict(cp))} (${pawns(cp)}).</p>`, true);
+    show(`<h2 class="ok">End of the named lines</h2><p>${esc(title())}. ${right} right, ${slips} ${slips === 1 ? "slip" : "slips"}.</p><p class="end">${esc(verdict(cp))} (${pawns(cp)}).</p>`, null, true);
     ui.acts.innerHTML = btn("again", "Another branch", "hot") + (c.isGameOver() ? "" : btn("engine", "Play on", "ghost"));
   }
   on(root, "[data-act]", (b) => ({ again: start, hint() { if (busy) return; slips++; wrong = 2; const ks = kids(find(c.fen())); draw({ arrows: arrows(ks) }); show(`<h2>Known moves here</h2><p>${esc(ks.slice(0, 3).map((y) => sanOf(c.fen(), y.uci)).join(", "))}. The bright arrow is the most common branch.</p>`); }, engine() { ctx.start = { moves: ucis(c), side, name: title() }; go("play"); } })[b.dataset.act]());
