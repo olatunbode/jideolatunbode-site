@@ -118,6 +118,7 @@ time{font:600 22px/1 var(--disp);font-variant-numeric:tabular-nums;padding:5px 9
 .boot{display:grid;place-items:center;min-height:60vh;text-align:center}
 
 /* phones: on an opening line the board is followed by what matters now: Next while watching, the feedback while practising */
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,1fr);gap:16px 10px}}
 @media(max-width:819px){.pn:has(>.segs){display:flex;flex-direction:column}.pn>.segs{order:1;margin-top:4px}.watching .pn>.acts{order:-1;margin-top:6px}}
 @media(min-width:820px){
 body{padding:0;display:flex;flex-direction:column}
