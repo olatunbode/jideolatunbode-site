@@ -13,13 +13,13 @@ const LINES = {
   f7: ["Every fortress has a weak door.", "The soft spot. Everyone has one."],
   check: ["Knock, knock, Your Majesty.", "The king would like a word with someone."],
   free: ["It was just sitting there.", "Finders, keepers."],
-  take: ["Nothing personal.", "One less guest at the party."],
-  attack: ["Rude, but legal.", "That's a hint, not a hug.", "Somebody should answer that."],
+  take: ["Nothing personal.", "One less guest at the party.", "Thank you for your service."],
+  attack: ["Rude, but legal.", "That's a hint, not a hug.", "Somebody should answer that.", "Subtle as a doorbell."],
   save: ["Live to fight another day.", "A wise retreat is still wise."],
   guard: ["Friends look out for friends.", "Everyone needs a bodyguard."],
-  developn: ["Out of the stable at last.", "It brought its own horse.", "Knights hate waiting at home."],
-  developb: ["Bishops love a long view.", "Out of the office, onto the diagonal."],
-  centrep: ["The best seats are in the middle.", "Location, location, location."],
+  developn: ["Out of the stable at last.", "It brought its own horse.", "Knights hate waiting at home.", "Saddle up.", "Time for some exercise."],
+  developb: ["Bishops love a long view.", "Out of the office, onto the diagonal.", "Nobody tell the other bishop.", "It only walks at an angle, but it gets there."],
+  centrep: ["The best seats are in the middle.", "Location, location, location.", "Small pawn, big opinions.", "Claiming the good towels early.", "Hello, neighbour.", "Everyone wants to live here.", "First one in gets the view."],
   open: ["Somebody finally opened the door.", "Fresh air for the bishop."],
   fian: ["The bishop gets a window seat."],
   file: ["Rooks love an empty road."],
@@ -30,7 +30,7 @@ const ALWAYS = ["mate", "passant", "promote", "castle", "forkn", "fork", "skewer
 // How many facts to say, and the joke that goes with them, if any. used: jokes already told in this lesson.
 // Common moves get a joke only now and then, never twice in a row.
 export function wit(used = new Set(), seed = Math.floor(Math.random() * 97)) {
-  let quiet = 1, n = seed;
+  let quiet = seed % 2, n = seed;
   return (f, most = 3) => {
     const shown = f.facts.slice(0, 2), keys = [];
     for (const { k, t } of shown) {

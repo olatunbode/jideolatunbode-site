@@ -109,7 +109,7 @@ export function trainer(root, id) {
     root.querySelectorAll("[data-sd]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sd === side));
     root.firstChild.classList.toggle("watching", mode === "watch");
   };
-  const tell = wit(new Set(), id.charCodeAt(0) + id.charCodeAt(1)), texts = moves.map((u, i) => { const x = facts(fens[i], u), w = tell(x); return `${SIDE[x.m.color]} ${say(x, w.most)}.${w.joke}`; });
+  const tell = wit(), texts = moves.map((u, i) => { const x = facts(fens[i], u), w = tell(x); return `${SIDE[x.m.color]} ${say(x, w.most)}.${w.joke}`; });
   const why = (i) => texts[i];
   const show = (html, after) => { ui.card.innerHTML = html; read(ui.card, after); };
   const nameAt = (i) => { const n = i ? find(fens[i]) : null; return n?.line && n.line.name; };
