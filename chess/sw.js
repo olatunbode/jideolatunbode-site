@@ -13,7 +13,7 @@ self.addEventListener("fetch", (e) => {
 });
 const copy = (r) => caches.match(r, { ignoreSearch: true });
 async function fetchAndKeep(r) {
-  const a = await fetch(r);
+  const a = await fetch(r, { cache: "no-cache" }); // ask the site each time, so an update never arrives half old and half new
   if (a.ok) { const b = a.clone(); caches.open(CACHE).then((c) => c.put(r, b)).catch(() => {}); }
   return a;
 }
