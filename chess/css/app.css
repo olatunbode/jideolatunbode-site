@@ -88,7 +88,7 @@ summary small{margin-left:auto}.vars .rows{margin:0 0 12px 22px;border:0}.about{
 .pick button{border:0;background:none;padding:0}.pick i{display:block;width:100%;height:100%;background-size:100%;background-repeat:no-repeat}
 .strip{display:flex;gap:2px;overflow-x:auto;position:relative;width:var(--w);margin:6px auto 0;min-height:36px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
 .under{display:flex;align-items:center;gap:6px;width:var(--w);margin:4px auto 0}.under .strip{flex:1;width:auto;margin:0}
-.mute{flex:none;display:grid;place-items:center;width:48px;height:40px;position:relative;border:0;border-radius:8px;background:var(--panel);color:var(--ink);padding:0}.mute::after{content:"";position:absolute;inset:-4px 0}.mute svg{width:24px;height:24px;stroke-width:2}
+.mute{flex:none;display:grid;place-items:center;width:48px;height:40px;position:relative;border:0;border-radius:8px;background:var(--panel);color:var(--ink);padding:0}.mute::after{content:"";position:absolute;inset:-4px 0}.mute svg{width:24px;height:24px;stroke-width:2}.speaking .mute{color:var(--hot)}
 .mv{flex:none;min-height:36px;padding:0 7px;border:0;border-radius:6px;background:none;font-weight:500;display:inline-flex;align-items:center;gap:3px}.mv span{color:var(--soft)}
 .mv.now{background:var(--field);color:#fff}.mv.now span{color:var(--fieldsoft)}.mv em,.cnt em{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
 .card{background:var(--panel);border-radius:8px;padding:14px 16px;margin-top:8px;min-height:84px}.card h2{margin:0;font-size:24px}.card p{margin-top:7px}.card .rows{--bg:var(--panel)}

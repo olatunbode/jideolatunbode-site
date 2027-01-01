@@ -35,9 +35,10 @@ function load(t) {
 export function ready(sentences) { if (!muted) for (const t of sentences) Promise.resolve(load(t)).catch(() => {}); }
 
 // ---- speaking
+const root = document.documentElement, lit = (on) => root.classList.toggle("speaking", on); // colours the button while the recorded voice talks
 export function stop(forget) {
   turn++; queue = []; playing = false; if (forget) last = null;
-  player.pause(); if (ss?.speaking || ss?.pending) ss.cancel();
+  lit(false); player.pause(); if (ss?.speaking || ss?.pending) ss.cancel();
 }
 // Say these sentences. after: when the current ones are finished, instead of cutting them off.
 export function say(sentences, after = false) {
@@ -53,7 +54,7 @@ function next() {
   if (parts.every((p) => !p?.then)) return start(parts, s, t);
   Promise.all(parts).then((b) => { if (t === turn) start(b, s, t); }, () => { if (t === turn) device(s, t); });
 }
-const done = (t) => { if (t === turn) next(); };
+const done = (t) => { if (t === turn) { lit(false); next(); } };
 function start(parts, s, t) {
   const b = parts.filter(Boolean); if (!b.length) return done(t);
   if (url) URL.revokeObjectURL(url);
@@ -61,7 +62,7 @@ function start(parts, s, t) {
   player.onended = () => done(t);
   player.onerror = () => { if (t === turn) device(s, t); };
   player.src = url;
-  player.play()?.then(() => { open = true; }, (e) => { if (e?.name === "NotAllowedError" && t === turn) { open = false; playing = false; queue = []; } });
+  player.play()?.then(() => { open = true; if (t === turn) lit(true); }, (e) => { if (e?.name === "NotAllowedError" && t === turn) { open = false; playing = false; queue = []; } });
 }
 function device(s, t) {
   if (!ss || typeof SpeechSynthesisUtterance !== "function") return done(t);
