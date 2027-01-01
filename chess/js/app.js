@@ -5,12 +5,13 @@ import * as tech from "./techniques.js";
 import { play, review } from "./play.js";
 import { progress, fixer } from "./progress.js";
 import { S, connect, save } from "./store.js";
+import { stop } from "./voice.js";
 import { esc, go, on, $ } from "./ui.js";
 
 const view = $("#view"); let leave = null, cur = "";
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || "learn", [k, ...r] = h.split("-"), rest = r.join("-");
-  leave?.(); leave = null; cur = h;
+  leave?.(); leave = null; cur = h; stop();
   const root = document.createElement("div"); view.replaceChildren(root);
   const f = { learn: () => learn.home(root), o: () => learn.opening(root, rest), l: () => learn.trainer(root, rest), techniques: () => tech.home(root), t: () => tech.show(root, rest), x: () => learn.explore(root, rest), d: () => learn.drill(root, r.slice(1).join("-"), r[0] === "b" ? "b" : "w"), play: () => play(root), r: () => review(root, rest), progress: () => progress(root), f: () => fixer(root, rest) }[k];
   const out = f ? f() : learn.home(root);

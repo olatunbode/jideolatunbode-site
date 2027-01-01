@@ -146,7 +146,7 @@ function openFor(c, sq, me) {
   const f = sq.charCodeAt(0), r = +sq[1] + (me === "w" ? 1 : -1);
   return [f - 1, f + 1].some((x) => x > 96 && x < 105 && !c.get(String.fromCharCode(x) + r));
 }
-export const say = (f, n = 2) => and(f.facts.slice(0, n).map((x) => x.t));
+export const say = (f, n = 2) => and(f.facts.slice(0, n).map((x) => x.t)).replace(/ guards and /, " guards, and ");
 
 // Play an engine line out and see what has been won or lost once the captures stop.
 export function outcome(fen, pv, side) {

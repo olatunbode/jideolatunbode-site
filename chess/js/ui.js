@@ -21,7 +21,7 @@ export function verdict(cp) {
   if (a >= 9000) return who + " has a forced mate";
   return a < 35 ? "About equal" : who + (a < 80 ? " is a little better" : a < 180 ? " is better" : a < 350 ? " is much better" : " is winning");
 }
-export const pawns = (cp) => (Math.abs(cp) >= 9000 ? (cp > 0 ? "+M" : "-M") : (cp > 0 ? "+" : cp < 0 ? "−" : "") + (Math.abs(cp) / 100).toFixed(1));
+export const pawns = (cp) => (Math.abs(cp) >= 9000 ? (cp > 0 ? "+M" : "-M") : (cp >= 5 ? "+" : cp <= -5 ? "−" : "") + (Math.abs(cp) / 100).toFixed(1));
 
 // The strip of moves under a board. marks: {ply: grade}
 export function strip(sans, at, marks = {}) {

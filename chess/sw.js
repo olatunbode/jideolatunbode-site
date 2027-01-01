@@ -1,7 +1,7 @@
 // Keeps a copy of the trainer on the device, so it also opens with no connection.
 // Page files: newest from the network first, the copy if that fails or is slow. Engine: the copy first, it is large and never changes.
-const CACHE = "chess-trainer-1";
-const FILES = ["./", "css/app.css", "css/pieces.css", "js/app.js", "js/board.js", "js/book.js", "js/chess.js", "js/engine.js", "js/explain.js", "js/learn.js", "js/levels.js", "js/play.js", "js/progress.js", "js/store.js", "js/techniques.js", "js/ui.js", "data/lines.json", "data/nodes.json", "data/openings.json", "data/techniques.json", "engine/stockfish-19-lite-single.js", "engine/stockfish-19-lite-single.wasm", "manifest.webmanifest", "icons/icon-180.png"];
+const CACHE = "chess-trainer-2";
+const FILES = ["./", "css/app.css", "css/pieces.css", "js/app.js", "js/board.js", "js/book.js", "js/chess.js", "js/engine.js", "js/explain.js", "js/learn.js", "js/levels.js", "js/play.js", "js/progress.js", "js/store.js", "js/techniques.js", "js/ui.js", "js/voice.js", "js/wit.js", "data/lines.json", "data/nodes.json", "data/openings.json", "data/techniques.json", "engine/stockfish-19-lite-single.js", "engine/stockfish-19-lite-single.wasm", "manifest.webmanifest", "icons/icon-180.png"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("chess-trainer-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));

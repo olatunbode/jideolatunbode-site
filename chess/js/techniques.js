@@ -1,4 +1,6 @@
 // Techniques: short lessons with positions to solve, and endings to play out against the engine.
+import { read, stop, muteButton } from "./voice.js";
+import { wit, pick, FIRST } from "./wit.js";
 import { Board, mini, legal, checked } from "./board.js";
 import { facts, say, SIDE, NAME, win, toMove } from "./explain.js";
 import { S, save } from "./store.js";
@@ -30,10 +32,11 @@ export function show(root, slug) {
   const t = lesson(slug); if (!t) return go("techniques");
   let n = -1, token = 0, dead = false, board, c, side, path = [], busy = false, slips = 0;
   const mask = t.s === "checks-captures-threats";
-  root.innerHTML = `<div class="stage wrap"><div class="bd"><div class="bar"><button class="bk" data-go="techniques" aria-label="Back">${icon.back}</button><div><h1>${esc(t.n)}</h1><p id="sb"></p></div></div><div id="bd"></div><div class="strip" id="st"></div></div><div class="pn"><div class="card" id="cd" aria-live="polite"></div><div class="acts" id="ac"></div><div class="dots" id="dt"></div></div></div>`;
+  root.innerHTML = `<div class="stage wrap"><div class="bd"><div class="bar"><button class="bk" data-go="techniques" aria-label="Back">${icon.back}</button><div><h1>${esc(t.n)}</h1><p id="sb"></p></div></div><div id="bd"></div><div class="under"><div class="strip" id="st"></div>${muteButton()}</div></div><div class="pn"><div class="card" id="cd" aria-live="polite"></div><div class="acts" id="ac"></div><div class="dots" id="dt"></div></div></div>`;
   const card = $("#cd", root), acts = $("#ac", root);
   board = new Board($("#bd", root), { move: (a, b, p) => mine(a + b + (p || "")) });
-  const put = (text, buttons = "") => { card.innerHTML = text; acts.innerHTML = buttons; };
+  // voice: true reads the card, "after" waits for the sentence before it, false only stops the last one.
+  const tell = wit(), put = (text, buttons = "", voice = true) => { card.innerHTML = text; acts.innerHTML = buttons; if (voice) read(card, voice === "after"); else stop(); };
   const item = () => t.items[Math.max(0, n)];
   const dots = () => {
     $("#sb", root).textContent = n < 0 ? "The idea" : (t.k === "play" ? "Ending " : "Position ") + (n + 1) + " of " + t.items.length;
@@ -72,18 +75,18 @@ export function show(root, slug) {
       slips++; draw();
       put(`<h2 class="no">Not ${esc(m.san)}</h2><p>${slips > 1 ? "Tap Hint to see which piece moves." : "Look again. There is something stronger."}</p>`, btn("hint", "Hint", slips > 1 ? "hot" : "ghost") + btn("skip", "Skip", "ghost")); return;
     }
-    const f = facts(c.fen(), u); c.move(m.san); open.at++;
-    if (last || x.isCheckmate()) return won(f);
-    busy = true; draw(); put(`<h2 class="ok">Right: ${esc(m.san)}</h2><p>It ${esc(say(f, 3))}.</p>`);
+    const f = facts(c.fen(), u), w = tell(f); c.move(m.san); open.at++;
+    if (last || x.isCheckmate()) return won(f, "", w);
+    busy = true; draw(); put(`<h2 class="ok">Right: ${esc(m.san)}</h2><p>It ${esc(say(f, 3))}.${esc(w.joke)}</p>`);
     const tk = token; await wait(700); if (dead || tk !== token) return;
     const r = c.move(toMove(path[open.at])); open.at++; busy = false; draw();
-    put(`<h2>${esc(SIDE[r.color])} answers ${esc(r.san)}</h2><p>Right so far. Finish it.</p>`, btn("hint", "Hint", "ghost"));
+    put(`<h2>${esc(SIDE[r.color])} answers ${esc(r.san)}</h2><p>Right so far. Finish it.</p>`, btn("hint", "Hint", "ghost"), "after");
   }
   const after = () => t.items.findIndex((x, i) => i > n && !solved(t, x));
-  function won(f, text) {
+  function won(f, text, w) {
     busy = true; mark(t, item(), slips < 3); draw(); dots();
     const nx = after(), lab = t.k !== "play" && item()[3];
-    put(`<h2 class="ok">${slips > 2 ? "That is the answer" : slips ? "Solved" : "Solved first time"}</h2><p>${text || esc(f.m.san) + " " + esc(say(f, 3)) + "."}</p>${slips > 2 ? `<p class="note">Play it again without the answer to earn the tick.</p>` : ""}${lab ? `<p class="note">Technique: ${esc(lab)}</p>` : ""}`, (nx >= 0 ? btn("nextp", "Next position", "hot") : btn("home", "All techniques", "hot")) + btn("redo", "Again", slips > 2 ? "hot" : "ghost"));
+    put(`<h2 class="ok">${slips > 2 ? "That is the answer" : slips ? "Solved" : "Solved first time"}</h2><p>${text || esc(f.m.san) + " " + esc(say(f, 3)) + "." + esc(slips ? w.joke : w.joke || " " + pick(FIRST))}</p>${slips > 2 ? `<p class="note">Play it again without the answer to earn the tick.</p>` : ""}${lab ? `<p class="note">Technique: ${esc(lab)}</p>` : ""}`, (nx >= 0 ? btn("nextp", "Next position", "hot") : btn("home", "All techniques", "hot")) + btn("redo", "Again", slips > 2 ? "hot" : "ghost"));
   }
 
   // ---- endings played against the engine at full strength
@@ -109,7 +112,7 @@ export function show(root, slug) {
   async function minePlay(u) {
     const tk = token, g = item()[2], m = c.move(toMove(u)); busy = true; draw();
     if (c.isGameOver()) return endPlay();
-    put(`<h2>${esc(m.san)}</h2><p>Checking it.</p>`);
+    put(`<h2>${esc(m.san)}</h2><p>Checking it.</p>`, "", false);
     try {
       const r = await look(c.fen()); if (dead || tk !== token || !r) return;
       const w = 100 - win(r.lines[0]); // from your side
@@ -131,6 +134,7 @@ export function show(root, slug) {
     const f = facts(c.fen(), u);
     draw(slips > 2 ? { arrows: [[u.slice(0, 2), u.slice(2, 4)]] } : { glow: [u.slice(0, 2)] });
     card.innerHTML = slips > 2 ? `<h2>Play ${esc(f.m.san)}</h2><p>It ${esc(say(f, 3))}.</p>` : `<h2>Look at the ${NAME[f.m.piece]} on ${f.m.from}</h2><p>That piece moves. Tap Hint again to see where.</p>`;
+    read(card);
   }
   on(root, "[data-n]", (b) => (+b.dataset.n < 0 ? idea() : open(+b.dataset.n)));
   on(root, "[data-act]", (b) => ({
