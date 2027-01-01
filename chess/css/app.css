@@ -117,6 +117,8 @@ time{font:600 22px/1 var(--disp);font-variant-numeric:tabular-nums;padding:5px 9
 .lev b{display:block;font:700 30px/1.05 var(--disp)}.lev span{color:var(--soft)}input[type=range]{width:100%;height:44px;margin:4px 0 0;accent-color:var(--hot)}
 .boot{display:grid;place-items:center;min-height:60vh;text-align:center}
 
+/* phones: on an opening line, the buttons come right under the board, so Next never sits behind the menu */
+@media(max-width:819px){.pn:has(>.segs){display:flex;flex-direction:column}.pn:has(>.segs)>.acts{order:-1;margin-top:6px}.pn:has(>.segs)>.segs{order:1;margin-top:2px}}
 @media(min-width:820px){
 body{padding:0;display:flex;flex-direction:column}
 .tabs{position:sticky;inset:0 0 auto;order:-1;grid-template-columns:repeat(4,auto);justify-content:center;gap:6px;padding:0}
