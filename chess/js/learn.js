@@ -105,6 +105,7 @@ export function trainer(root, id) {
     ui.strip.innerHTML = strip(l.sans.slice(0, mode === "play" ? ply : 99), ply); keepInView(ui.strip);
     root.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
     root.querySelectorAll("[data-sd]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sd === side));
+    root.firstChild.classList.toggle("watching", mode === "watch");
   };
   const why = (i) => { const x = facts(fens[i], moves[i]); return `${SIDE[x.m.color]} ${say(x, 3)}.`; };
   const nameAt = (i) => { const n = i ? find(fens[i]) : null; return n?.line && n.line.name; };
