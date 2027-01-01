@@ -71,6 +71,9 @@ function setup(root, show, start) {
   return () => engine.listeners.delete(es);
 }
 
+const GRADE = { best: "Best", good: "Good", inaccuracy: "Small slip", mistake: "Mistake", blunder: "Blunder", book: "Known line" };
+// The label is hidden when the heading already starts with the same word.
+const chip = (g, title) => `<span class="chip g-${g}"${title.startsWith(GRADE[g]) ? " hidden" : ""}>${GRADE[g]}</span>`;
 function table(root, show) {
   const g = S.game, me = g.side, foe = other(me), L = LEVELS[g.level - 1];
   let c = fromMoves(g.moves), token = 0, pre = null, view = null, hold = false, dead = false, flip = false, hints = 0, tickAt = 0, running = null, ev = null, sayNow = "";
@@ -113,7 +116,7 @@ function table(root, show) {
   const credit = (s) => { if (g.clock) g.clock[s] += g.clock.inc; };
 
   function card(h, body = "", acts = "") { ui.card.innerHTML = h + body; ui.acts.innerHTML = acts; }
-  const note = (n) => `<span class="chip g-${n.g}">${{ best: "Best", good: "Good", inaccuracy: "Small slip", mistake: "Mistake", blunder: "Blunder", book: "Known line" }[n.g]}</span><h2>${esc(n.title)}</h2>${n.text.map((t) => `<p>${esc(t)}</p>`).join("")}${n.fix ? `<p class="fix">${esc(n.fix)}</p>` : ""}${n.tip ? `<p class="tip"><b>Next time:</b> ${esc(n.tip)}</p>` : ""}${techLink(n)}${n.book ? `<p class="note">${esc(n.book)}</p>` : ""}`;
+  const note = (n) => `${chip(n.g, n.title)}<h2>${esc(n.title)}</h2>${n.text.map((t) => `<p>${esc(t)}</p>`).join("")}${n.fix ? `<p class="fix">${esc(n.fix)}</p>` : ""}${n.tip ? `<p class="tip"><b>Next time:</b> ${esc(n.tip)}</p>` : ""}${techLink(n)}${n.book ? `<p class="note">${esc(n.book)}</p>` : ""}`;
 
   function over() {
     if (c.isCheckmate()) return finish(c.turn() === me ? "loss" : "win", "Checkmate"), true;
@@ -276,7 +279,7 @@ export function review(root, id) {
     board.set(fens[i], { side: me, last: m ? [m.from, m.to] : null, check: checked(new Chess(fens[i])), arrows: n && n.grade !== "best" && n.best !== n.uci && n.best ? [[...sq(n.best), "good"]] : [] });
     const marks = {}; for (const k in notes) marks[k] = notes[k].grade;
     $("#st", root).innerHTML = strip(h.map((x) => x.san), i, marks); keepInView($("#st", root));
-    $("#cd", root).innerHTML = !i ? "<h2>Starting position</h2>" : n ? `<span class="chip g-${n.grade}">${{ best: "Best", good: "Good", inaccuracy: "Small slip", mistake: "Mistake", blunder: "Blunder" }[n.grade]}</span><h2>${esc(n.title)}</h2>${n.text.map((t) => `<p>${esc(t)}</p>`).join("")}${n.fix ? `<p class="fix">${esc(n.fix)}</p>` : ""}${n.tip ? `<p class="tip"><b>Next time:</b> ${esc(n.tip)}</p>` : ""}${techLink(n)}` : `<h2>${esc(SIDE[m.color])} played ${esc(m.san)}</h2><p>It ${esc(say(facts(fens[i - 1], g.moves[i - 1])))}.</p>`;
+    $("#cd", root).innerHTML = !i ? "<h2>Starting position</h2>" : n ? `${chip(n.grade, n.title)}<h2>${esc(n.title)}</h2>${n.text.map((t) => `<p>${esc(t)}</p>`).join("")}${n.fix ? `<p class="fix">${esc(n.fix)}</p>` : ""}${n.tip ? `<p class="tip"><b>Next time:</b> ${esc(n.tip)}</p>` : ""}${techLink(n)}` : `<h2>${esc(SIDE[m.color])} played ${esc(m.san)}</h2><p>It ${esc(say(facts(fens[i - 1], g.moves[i - 1])))}.</p>`;
     const pts = evs.map((e, k) => (e ? [(k / Math.max(1, h.length)) * 100, 30 - win(k % 2 === (me === "w" ? 0 : 1) ? e : { cp: e.cp == null ? null : -e.cp, mate: e.mate == null ? null : -e.mate }) * 0.3] : null)).filter(Boolean);
     const x = (i / Math.max(1, h.length)) * 100;
     $("#gr", root).innerHTML = pts.length > 1 ? `<path class="area" d="M${pts[0][0]} 30L${pts.map((p) => p.join(" ")).join("L")}L${pts[pts.length - 1][0]} 30Z"/><path class="mid" d="M0 15H100"/><path class="at" d="M${x} 0V30"/>` : "";
