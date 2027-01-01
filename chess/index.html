@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess trainer</title>
+<meta name="description" content="Learn chess openings and techniques on the board, then play the computer with a coach that explains your mistakes.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Chess">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pieces.css">
+</head>
+<body>
+<main id="view"><div class="wrap boot"><div><h1>Chess trainer</h1><p>Setting up the board and the opening book.</p></div></div></main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#learn" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg>Openings</a>
+  <a href="#techniques" data-tab="techniques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/></svg>Techniques</a>
+  <a href="#play" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10M8.500 17h7l-1.500-6h-4zM9 11h6"/><circle cx="12" cy="7" r="3.200"/></svg>Play</a>
+  <a href="#progress" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Progress</a>
+</nav>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

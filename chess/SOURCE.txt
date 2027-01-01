@@ -1,0 +1,31 @@
+Chess trainer: source code
+
+The files in this folder are the source code. The page runs them as written, and nothing is compiled except the Stockfish engine, whose source is named in CREDITS.txt. The trainer is free software under the GNU GPL version 3, in LICENSE.txt.
+
+Run it yourself
+
+It is a plain static site with no build step. Serve this folder with any web server, for example:
+
+python3 -m http.server 8000
+
+Rebuild the data
+
+Only needed if you change the openings or the lessons. It uses Node 22.
+
+cd tools
+npm install
+mkdir -p openings pieces
+for f in a b c d e; do curl -o openings/$f.tsv https://raw.githubusercontent.com/lichess-org/chess-openings/master/$f.tsv; done
+for c in w b; do for p in K Q R B N P; do curl -o pieces/$c$p.svg https://raw.githubusercontent.com/lichess-org/lila/master/public/piece/cburnett/$c$p.svg; done; done
+node 1-openings.js        # replay every named line
+node 2-rate.js 0 1        # score new positions with full Stockfish (slow)
+node 3-data.js            # write data/lines.json, nodes.json and openings.json
+node 6-techniques.js      # write data/techniques.json
+node 7-verify.mjs 0 1     # check every technique position with the engine
+
+tools/work keeps the engine scores and the pool of positions. 4-positions.mjs and 5-compose.mjs make new positions. The test-*.mjs files run the real page in a simulated browser, for example node test-rules.mjs.
+
+What to know
+
+- No list holds every possible opening line. These are the ones with a name.
+- Ratings for levels 1 to 4 are estimates from test games. Levels 5 to 11 use Stockfish's own strength setting, which was measured against other programs.

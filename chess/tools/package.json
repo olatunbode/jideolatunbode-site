@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "description": "Builds and checks the trainer's data. Not needed to run the page.",
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "stockfish": "19.0.2"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

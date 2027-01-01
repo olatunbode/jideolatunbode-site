@@ -1,0 +1,36 @@
+Chess trainer: credits and licences
+
+The trainer itself: GNU GPL v3. Its page files are its source code, as written. The copy at https://jideolatunbode.com/chess/ also has the scripts that build and check its data, in tools/, explained in SOURCE.txt. This file lists what the trainer includes.
+
+Stockfish 19 (lite, single-threaded), stockfish.js build 19.0.2 by Nathan Rugg / Chess.com, based on Stockfish by T. Romstad, M. Costalba, J. Kiiski, G. Linscott and other contributors. GNU GPL v3, full text in engine/LICENSE-GPLv3.txt. Complete source for this exact build, with its build script: https://github.com/nmrugg/stockfish.js/tree/v19.0.2. Original engine: https://github.com/official-stockfish/Stockfish. Files unchanged. It runs as a separate program that the page talks to by text commands.
+
+Opening names: https://github.com/lichess-org/chess-openings. CC0 1.0, public domain.
+
+chess.js 1.4.0 by Jeff Hlywa (rules of chess). BSD 2-Clause:
+Copyright (c) 2025, Jeff Hlywa (jhlywa@gmail.com)
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+Piece drawings: Colin M.L. Burnett, GPLv2 or later, used here under GPLv3, from https://github.com/lichess-org/lila (public/piece/cburnett). Put into css/pieces.css, drawings unchanged. https://en.wikipedia.org/wiki/User:Cburnett
+
+Typeface: Barlow by Jeremy Tribby, SIL Open Font License, loaded from Google Fonts.
