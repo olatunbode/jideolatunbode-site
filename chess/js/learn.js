@@ -118,7 +118,7 @@ export function trainer(root, id) {
     ui.acts.innerHTML = btn("prev", icon.back + "Back", "ghost", !ply) + (ply < moves.length ? btn("next", "Next" + icon.next, "hot") : btn("topractise", "Now practise it", "hot"));
   }
   async function start() {
-    const t = ++token; ply = 0; misses = 0; wrong = 0; busy = false; draw();
+    const t = ++token; ply = 0; misses = 0; wrong = 0; busy = false; draw(); board.show();
     ui.card.innerHTML = `<h2>You play ${sideWord(side)}</h2><p>Play the moves of this line from memory. Tap a piece, then tap where it goes.</p>`;
     ui.acts.innerHTML = btn("hint", "Hint", "ghost") + btn("restart", "Start again", "ghost");
     if (side === "b") await theirs(t);

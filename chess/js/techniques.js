@@ -54,11 +54,11 @@ export function show(root, slug) {
     draw(nx ? { arrows: [[nx.slice(0, 2), nx.slice(2, 4), c.turn() === side ? "good" : "soft"]] } : {});
     put(`${i ? `<h2>${esc(SIDE[f.m.color] + " plays " + f.m.san)}</h2><p>It ${esc(say(f, 3))}.</p>` : `<p class="idea">${esc(t.i)}</p>`}${i && i < path.length ? "" : `<p><b>How to find it.</b> ${esc(t.h)}</p><p><b>${t.g === "Endgames" ? "Take care." : "On the other side."}</b> ${esc(t.d)}</p>`}`,
       (path.length ? (i < path.length ? btn("step", i ? "Next" + icon.next : "See it on the board", "ghost") : btn("first", "Again", "ghost")) : "") + btn("go", t.k === "play" ? "Play it out" : "Solve positions", "hot"));
-    idea.i = i;
+    idea.i = i; board.show();
   }
 
   function open(i) {
-    n = i; token++; busy = false; slips = 0; dots();
+    n = i; token++; busy = false; slips = 0; dots(); board.show();
     const x = item(); c = new Chess(fenOf(t, x));
     if (t.k === "play") return openPlay(x);
     side = c.turn(); path = x[1].split(" "); open.at = 0; draw();
@@ -127,7 +127,7 @@ export function show(root, slug) {
     if (busy) return;
     let u = path[open.at];
     if (t.k === "play") { const tk = token; try { const r = await look(c.fen(), 700); if (dead || tk !== token || !r) return; u = r.best; slips = 2; } catch { return; } }
-    slips = Math.max(slips + 1, 1);
+    slips = Math.max(slips + 1, 1); board.show();
     const f = facts(c.fen(), u);
     draw(slips > 2 ? { arrows: [[u.slice(0, 2), u.slice(2, 4)]] } : { glow: [u.slice(0, 2)] });
     card.innerHTML = slips > 2 ? `<h2>Play ${esc(f.m.san)}</h2><p>It ${esc(say(f, 3))}.</p>` : `<h2>Look at the ${NAME[f.m.piece]} on ${f.m.from}</h2><p>That piece moves. Tap Hint again to see where.</p>`;

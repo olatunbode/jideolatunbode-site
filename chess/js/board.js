@@ -169,6 +169,8 @@ export class Board {
     } else if (e.key === "Escape") { this.sel = null; this.marks(); }
   }
 
+  // Bring the whole board back into view, for example after reading a long note below it.
+  show() { if (this.el.getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }
   announce(t) { this.live.textContent = t; }
 }
 const dist = (a, b) => Math.abs(a.charCodeAt(0) - b.charCodeAt(0)) + Math.abs(a[1] - b[1]);

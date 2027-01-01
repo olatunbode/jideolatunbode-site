@@ -240,14 +240,14 @@ function table(root, show) {
     for (let i = 0; i < n && c.history().length > g.from; i++) c.undo();
     for (const k in g.notes) if (+k > c.history().length) delete g.notes[k];
     g.hold = null; g.back++; store(); sayNow = "";
-    next();
+    next(); board.show();
   }
 
   let sure = false;
   const acts = {
     hint, flip() { flip = !flip; draw(); },
     undo: () => undo(hold ? 1 : 2), back: () => undo(1),
-    on() { hold = false; g.hold = null; view = null; ui.acts.innerHTML = ""; next(); },
+    on() { hold = false; g.hold = null; view = null; ui.acts.innerHTML = ""; next(); board.show(); },
     bad: () => { const m = mine.r; look(m.after, m.r.refute, "bad", "What " + m.r.san + " allows"); },
     better: () => { const m = mine.r; look(m.before, m.r.bestLine, "good", "Better: " + m.r.bestSan); },
     vn() { view.i++; lookDraw(); }, vp() { view.i--; lookDraw(); },
